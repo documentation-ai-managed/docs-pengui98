@@ -1,0 +1,154 @@
+---
+title: Integrations and Extensions
+description: Extend Pengui98's capabilities by connecting it with external tools, APIs, and services to fit into your existing workflow.
+---
+
+## Overview
+
+Pengui98 integrates seamlessly with popular third-party tools, APIs, and services. You can connect it to notification systems, version control platforms, and automation workflows. Use webhooks for real-time updates, the REST API for custom integrations, or export/import features to sync data across systems.
+
+<Callout kind="info">
+  All integrations require your Pengui98 API key. Generate one in your dashboard at `https://dashboard.example.com/settings/api`.
+</Callout>
+
+## Third-Party Integrations
+
+Connect Pengui98 to everyday tools using pre-built integrations. Start by navigating to the Integrations tab in your dashboard.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://dashboard.example.com/integrations/slack">
+    Send project updates and alerts directly to Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://dashboard.example.com/integrations/github">
+    Sync repositories, trigger builds on events, and manage webhooks.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://dashboard.example.com/integrations/zapier">
+    Automate workflows with 5000+ apps via no-code zaps.
+  </Card>
+</Columns>
+
+## API Integrations
+
+Pengui98 provides a RESTful API for advanced custom integrations. Authenticate requests with your API key in the `Authorization` header.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+<ParamField header="Content-Type" param-type="string" required="true">
+  `application/json`.
+</ParamField>
+
+Use the API to create integrations programmatically.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/pengui98/v1/integrations', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      name: 'Custom Slack Integration',
+      endpoint: 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+  }
+  data = {
+      'name': 'Custom Slack Integration',
+      'endpoint': 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK'
+  }
+  response = requests.post(
+      'https://api.example.com/pengui98/v1/integrations',
+      headers=headers,
+      json=data
+  )
+  print(response.json())
+  ```
+</CodeGroup>
+
+<ResponseField name="id" field-type="string" required="true">
+  Unique integration ID.
+</ResponseField>
+
+<ResponseField name="status" field-type="string">
+  Current status: `active` or `inactive`.
+</ResponseField>
+
+## Webhook Configurations
+
+Set up webhooks to receive real-time events from Pengui98, such as project updates or user actions.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    In your dashboard, go to Integrations > Webhooks > New Webhook.
+    
+    Enter your endpoint URL, like `https://your-webhook-url.com/pengui98`.
+  </Step>
+  <Step title="Select Events" icon="zap">
+    Choose events: `project.updated`, `user.invited`, `integration.failed`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and verify receipt.
+    
+````bash
+curl -X POST https://api.example.com/pengui98/v1/webhooks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"url": "https://your-webhook-url.com/pengui98", "events": ["project.updated"]}'
+````
+  </Step>
+</Steps>
+
+## Export and Import Options
+
+Manage data portability with built-in export/import tools.
+
+<Tabs>
+  <Tab title="Export" icon="download">
+    Export projects as JSON or CSV from the dashboard.
+    
+    | Format | Use Case                  | Endpoint                     |
+    |--------|---------------------------|------------------------------|
+    | JSON   | API backups              | `/v1/export/projects`       |
+    | CSV    | Spreadsheet analysis     | `/v1/export/users.csv`      |
+    
+    <CodeGroup tabs="cURL">
+      ```bash
+      curl -H "Authorization: Bearer YOUR_API_KEY" \
+        https://api.example.com/pengui98/v1/export/projects \
+        -o projects.json
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Import" icon="upload">
+    Import data via dashboard uploader or API.
+    
+    Prepare JSON/CSV files matching Pengui98 schema.
+    
+````javascript
+// Example import payload
+{
+  "projects": [
+    {
+      "name": "My Project",
+      "description": "Imported project"
+    }
+  ]
+}
+````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  For production use, validate payloads against the schema before importing. Monitor webhook deliveries in the dashboard logs.
+</Callout>

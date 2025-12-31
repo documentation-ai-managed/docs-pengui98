@@ -1,0 +1,127 @@
+---
+title: Core Features
+description: Dive into Pengui98's essential tools for documentation management, including organization, collaboration, and customization options.
+---
+
+## Overview
+
+Pengui98 provides powerful tools to manage your project documentation efficiently. You organize content with flexible hierarchies, collaborate in real-time, track changes through version history, and find information quickly using search and tags. These features help teams maintain up-to-date docs without complexity.
+
+## Key Features
+
+<Columns cols={2}>
+  <Card title="Document Hierarchy" icon="folder" href="#document-hierarchy">
+    Create nested folders and pages for structured organization.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="#collaboration">
+    Edit docs simultaneously with team members.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track revisions and restore previous versions.
+  </Card>
+  <Card title="Search and Tagging" icon="search" href="#search-tagging">
+    Quickly locate content with advanced search and tags.
+  </Card>
+</Columns>
+
+## Document Hierarchy and Folders
+
+Build a clear structure for your documentation using folders and nested pages. Start with top-level folders like `guides/`, `api/`, and `changelog/`, then add sub-pages as needed.
+
+```mermaid
+graph TD
+    A[Root] --> B[guides]
+    A --> C[api]
+    A --> D[changelog]
+    B --> E[quickstart]
+    B --> F[authentication]
+    C --> G[endpoints]
+    C --> H[sdk]
+```
+
+<Steps>
+  <Step title="Create a Folder" icon="folder-plus">
+    Navigate to your workspace in the dashboard at `https://dashboard.example.com`. Click the `+ New Folder` button and name it, such as `user-guides`.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Inside the folder, select `+ New Page`. Pengui98 auto-generates a unique ID like `user-guides/quickstart`.
+  </Step>
+  <Step title="Nest Deeper" icon="chevron-down">
+    Repeat to create subfolders. Your hierarchy supports unlimited depth.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive names for folders to improve navigation. Limit depth to 4 levels for best usability.
+</Callout>
+
+## Real-time Collaboration Editing
+
+Invite team members to edit docs live. Changes appear instantly for all participants, with cursors showing who edits what.
+
+<Tabs>
+  <Tab title="Web Editor" icon="globe">
+    Access via `https://dashboard.example.com/docs/pengui98/introduction`. Share the link with your team. Edits sync in `<1s`.
+  </Tab>
+  <Tab title="Desktop App" icon="monitor">
+    Download the app and open the same doc URL. Supports offline edits that sync on reconnect.
+  </Tab>
+</Tabs>
+
+## Version History and Revisions
+
+Every edit creates a new revision. View, compare, and revert changes easily.
+
+<Steps>
+  <Step title="View History" icon="clock">
+    Open a doc and click `History` in the top bar.
+  </Step>
+  <Step title="Compare Versions" icon="git-compare">
+    Select two revisions to see diff highlights.
+  </Step>
+  <Step title="Restore" icon="refresh-cw">
+    Click `Restore this version` to revert.
+  </Step>
+</Steps>
+
+## Search Functionality and Tagging
+
+Search across all docs with full-text queries. Add tags like `feature` or `bugfix` for better filtering.
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const results = await fetch('https://api.example.com/v1/search', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({
+      query: 'authentication',
+      tags: ['api', 'guide']
+    })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/search \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "query": "authentication",
+      "tags": ["api", "guide"]
+    }'
+  ```
+</CodeGroup>
+
+<ParamField path="query" param-type="string" required="true">
+  Your search term, supports fuzzy matching.
+</ParamField>
+
+<ParamField path="tags" param-type="array" required="false">
+  Filter by tags, e.g., `["feature", "bugfix"]`.
+</ParamField>
+
+<Expandable title="Advanced Tagging" default-open="false">
+  Create custom tags in workspace settings. Assign via sidebar: click `+ Tag` and select from `docs/{doc-id}/tags`.
+</Expandable>
+
+<Callout kind="success">
+  Combine search with tags for precise results across large doc sets.
+</Callout>

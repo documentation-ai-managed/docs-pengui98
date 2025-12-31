@@ -1,0 +1,158 @@
+---
+title: Changelog
+description: Stay informed about the latest releases, new features, and improvements in Pengui98 to keep your documentation up to date.
+---
+
+## Recent Highlights
+
+Pengui98 evolves rapidly to enhance your documentation experience. Check the latest releases below to discover new features, performance improvements, and critical bug fixes. You stay productive by updating regularly.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Real-time collaboration and faster rendering.
+  </Card>
+  <Card title="v1.1.0" icon="settings" href="#v110">
+    Advanced theming and export options.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release with core features.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Always review migration notes before updating to avoid disruptions.
+</Callout>
+
+## Full Release History
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for teams
+- Introduced live preview with auto-save
+
+## Improvements
+
+- Rendering speed increased by 40%
+- Better mobile responsiveness
+
+## Bug Fixes
+
+- Fixed search indexing issues
+- Resolved dark mode toggle glitches
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Custom theming with CSS variables
+- PDF and HTML export capabilities
+
+## Bug Fixes
+
+- Corrected image upload failures
+- Fixed table rendering in nested lists
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- MDX component support out-of-the-box
+- Integrated version control with Git
+
+## Breaking Changes
+
+- Updated config format from YAML to JSON
+
+## Migration Steps
+
+```bash
+# Backup your config
+cp pengui98.config.yaml pengui98.config.yaml.backup
+
+# Convert using CLI tool
+npx pengui98 migrate-config pengui98.config.yaml
+```
+
+</Update>
+
+## Updating Pengui98
+
+Follow these steps to update your Pengui98 installation seamlessly.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run the version check command:
+    
+````bash
+npx pengui98 --version
+````
+  </Step>
+  <Step title="Update Package" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="npm">
+````bash
+npm update pengui98@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="yarn">
+````bash
+yarn upgrade pengui98@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify Migration" icon="check-circle">
+    Review changelog and run tests:
+    
+````bash
+npx pengui98 doctor
+````
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Detailed Migration Guide" default-open="true">
+    For major updates like v1.0.0, convert your configuration:
+    
+    <CodeGroup tabs="Before,After">
+```yaml
+# Before (v0.x)
+theme: dark
+port: 3000
+```
+
+```json
+// After (v1.x)
+{
+  "theme": "dark",
+  "port": 3000
+}
+```
+    </CodeGroup>
+  </Expandable>
+  <Expandable title="Rollback Instructions">
+    If issues arise, revert with:
+    
+````bash
+npm install pengui98@1.1.0
+````
+  </Expandable>
+</ExpandableGroup>
+
+## Contribution Guidelines
+
+You contribute changes via pull requests on GitHub. Tag your PRs with `feature`, `bugfix`, or `improvement` to match our changelog format. Test thoroughly before submitting.
+
+| Change Type | Tag | Example |
+|-------------|-----|---------|
+| New capability | feature | Add search bar |
+| Performance boost | improvement | Optimize images |
+| Issue resolution | bugfix | Fix login crash |
+
+Stay tuned for more updates—follow [@pengui98](https://github.com/pengui98/docs) for announcements.
